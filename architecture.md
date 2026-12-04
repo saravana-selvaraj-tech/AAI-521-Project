@@ -12,7 +12,7 @@ The architecture follows three major stages:
 
 The implementation follows a progressive development approach. It begins with conventional CNN-based image classification, advances to pixel-level semantic segmentation, and subsequently extends towards object-level understanding and temporal traffic analysis.
 
-The reference implementation for the visual perception foundation is covered by seven Jupyter notebooks (01–07). The subsequent object intelligence and traffic movement intelligence stages are part of the overall system architecture and will be detailed as their corresponding notebooks are implemented.
+The implementation spans data exploration, preprocessing, augmentation, classification, segmentation, transfer learning, object detection and video tracking (Notebooks 01–07 and 08a–09b). The final four notebooks separate segmentation evaluation, detection, tracking and movement analytics, with reusable logic in the matching modules under `road_intelligence/`. `common_schema.json` defines the per-frame record exchanged between the image and video workflows. External VisDrone validation assets enable mapped-category detection and tracking diagnostics; these are not official challenge scores.
 
 ## 2. Overall System Architecture
 
@@ -199,9 +199,9 @@ While semantic segmentation identifies the category of each pixel, object intell
 
 The objective is to understand what objects are present, where they are located, and how they relate to the surrounding road environment.
 
-### 4.2 Planned Capabilities
+### 4.2 Implemented Capabilities
 
-The planned capabilities include:
+Notebook 08a evaluates the best U-Net/ResNet-18 checkpoint trained in Notebook 06, using its saved label mapping and preprocessing configuration, and exports per-frame scene context. Notebook 08c converts the VisDrone DET training split to project-class YOLO labels, creates a deterministic internal validation split, and fine-tunes pretrained YOLO11n without using the public DET validation split for model selection. Notebook 08b runs the selected detector (or the pretrained default), combines its detections with saved scene and segmentation context, and exports bounding-box features, per-frame counts, a short CamVid video demonstration, and records conforming to `common_schema.json`.
 
 - Object detection and identification.
 - Classification of relevant road users and environmental objects.
@@ -218,7 +218,7 @@ Relevant object categories may include:
 - Large animals.
 - Road infrastructure and obstacles.
 
-The final object categories and model architecture will be determined during implementation.
+The detection pipeline maps COCO class names and the project's six fine-tuned class names to the shared road-user vocabulary. Notebook 08c maps supported VisDrone categories into those six classes and reports class-mapped AP@0.5 on the public DET validation split; these are project diagnostics, not official challenge scores. CamVid semantic masks are not instance annotations.
 
 ### 4.3 Relationship with Visual Perception
 
@@ -232,9 +232,7 @@ This transition enables more detailed understanding of road users and their spat
 
 ### 4.4 Implementation Status
 
-This stage is planned as part of the overall system architecture.
-
-Its detailed model selection, network architecture, feature extraction approach, training pipeline, and implementation sequence will be documented after the corresponding notebooks are developed.
+The segmentation evaluation and detection/frame-record handoff are implemented in Notebooks 08a and 08b, using `road_intelligence/segmentation_evaluation.py` and `road_intelligence/object_detection.py`. Notebook 08c uses `road_intelligence/visdrone_training.py` to convert and fine-tune with the DET train split; the public DET validation set remains reserved for final evaluation. Notebook 08a evaluates the improved U-Net/ResNet-18 checkpoint; Notebook 05 remains the separately reported segmentation baseline. CamVid semantic masks are not instance-level object annotations.
 
 ## 5. Stage 3: Traffic Movement Intelligence
 
@@ -246,9 +244,9 @@ Unlike image-based perception and object intelligence, this stage processes vide
 
 The objective is to derive movement-related information that can contribute to traffic monitoring and road safety assessment.
 
-### 5.2 Planned Capabilities
+### 5.2 Implemented Capabilities
 
-The planned capabilities include:
+Notebook 09a processes a video and frame-level detections, associates detections into tracks, and exports track observations. Notebook 09b consumes those observations to create movement and safety-screening records. Their shared implementations are in `road_intelligence/tracking.py` and `road_intelligence/traffic_analytics.py`. Implemented outputs include:
 
 - Video frame processing.
 - Object tracking across successive frames.
@@ -260,11 +258,11 @@ The planned capabilities include:
 - Identification of potentially unsafe movement patterns.
 - Generation of traffic safety indicators.
 
-These capabilities will help transform individual object detections into a continuous representation of traffic movement.
+These outputs transform frame-level detections into a continuous representation of traffic movement. Physical speed requires a calibrated image-to-ground-plane mapping; uncalibrated motion remains in pixel coordinates.
 
 ### 5.3 Object Tracking and Trajectory Analysis
 
-Object tracking will establish associations between objects detected in successive video frames.
+Object tracking establishes associations between objects detected in successive video frames.
 
 The resulting object tracks can be used to estimate trajectories and understand movement patterns.
 
@@ -280,7 +278,7 @@ Actual speed and physical distance estimation will require appropriate camera ca
 
 ### 5.4 Traffic Safety Indicators
 
-The movement analysis stage is intended to support the development of traffic safety indicators.
+The movement analysis stage reports exploratory traffic movement indicators.
 
 Potential indicators include:
 
@@ -290,17 +288,15 @@ Potential indicators include:
 - Unsafe proximity and interaction patterns.
 - Unusual or potentially hazardous trajectories.
 
-These indicators will provide a foundation for identifying potentially unsafe road conditions.
+These indicators can support further research into potentially unsafe road conditions but are not validated risk predictions.
 
 ### 5.5 Implementation Status
 
-This stage is planned as part of the overall system architecture.
-
-The detailed tracking algorithms, trajectory representation, temporal processing pipeline, movement estimation techniques, and safety indicator calculations will be documented once the corresponding notebooks are implemented.
+Tracking, trajectory output and optional tracking metrics are implemented in Notebook 09a. Movement analytics and screening indicators are implemented in Notebook 09b. The seven labeled VisDrone-MOT validation sequences support mapped-category MOTA/IDF1 diagnostics, while the separate CamVid demo remains qualitative. Proximity and heading-change indicators are not validated risk predictions.
 
 ## 6. Reference Implementation and Notebook Mapping
 
-The current reference implementation consists of seven notebooks covering the visual perception foundation.
+The reference implementation consists of the seven foundational notebooks and four focused downstream notebooks covering visual perception, object detection and traffic movement analysis.
 
 | Notebook | Implementation | Architectural responsibility |
 |---|---|---|
@@ -311,15 +307,13 @@ The current reference implementation consists of seven notebooks covering the vi
 | `05_baseline_segmentation_cnn.ipynb` | Baseline CNN segmentation | Establish the pixel-level segmentation pipeline. |
 | `06_improved_segmentation_unet_resnet18.ipynb` | U-Net with ResNet18 | Implement the encoder-decoder semantic segmentation architecture. |
 | `07_resnet18_transfer_learning.ipynb` | ResNet18 transfer learning | Implement pretrained CNN feature extraction and task adaptation. |
+| `08a_segmentation_evaluation.ipynb` | CamVid segmentation evaluation | Evaluate Notebook 06's improved U-Net/ResNet-18 checkpoint; export metrics and per-frame segmentation context. |
+| `08b_object_detection.ipynb` | YOLO11n object detection | Export road-user detections, counts, demo artefacts and shared-schema records; use the configured fine-tuned model when provided. |
+| `08c_visdrone_detector_training.ipynb` | VisDrone YOLO11n fine-tuning | Convert DET training Parquet data, split train/internal validation, fine-tune and evaluate on the held-out public DET validation set. |
+| `09a_multi_object_tracking.ipynb` | Multi-object tracking | Consume detections/video; export tracks and optional tracking metrics. |
+| `09b_traffic_movement_analytics.ipynb` | Movement and safety-screening indicators | Consume tracks; export events, region summaries and integrated records. |
 
-The subsequent stages will extend the notebook-based implementation.
-
-| Planned stage | Expected implementation areas | Status |
-|---|---|---|
-| Object Intelligence | Object detection, classification, localization, counting and spatial analysis | Planned |
-| Traffic Movement Intelligence | Video processing, object tracking, trajectory estimation, motion analysis and safety indicators | Planned |
-
-The exact notebook allocation and technical responsibilities for these future stages will be established during their implementation.
+`common_schema.json` is the integration contract between detection and tracking outputs. The demo handoff, mapped-category VisDrone validation runners, and optional dataset-specific detector fine-tuning workflow are implemented; VisDrone images and model weights remain external and are not included in version control.
 
 ## 7. Architectural Rationale: Classification to Semantic Segmentation
 
@@ -364,17 +358,7 @@ The architecture is designed to be modular so that individual stages can be deve
 
 ## 9. Implementation Scope and Documentation Boundaries
 
-This architecture document describes both the implemented reference architecture and the planned evolution of the complete system.
-
-**Implemented scope**
-
-Notebooks 01–07 represent the current reference implementation and are documented with their respective technical responsibilities and model architectures.
-
-**Planned scope**
-
-Object intelligence and traffic movement intelligence are included in the overall architecture to establish the intended direction of system development.
-
-Their detailed technical design will be incorporated as their corresponding notebooks are implemented.
+This document describes the implemented reference architecture across Notebooks 01–07 and 08a–09b, including the shared frame-record contract, optional VisDrone detector training, and staged integration from segmentation through movement analytics. External VisDrone validation results use a project-specific mapped-category protocol, not the official toolkit; validated safety prediction is not claimed.
 
 Experimental investigations, hyperparameter tuning trials, comparative performance analysis, metric interpretation, and experiment-specific conclusions are intentionally outside the scope of this architecture document.
 

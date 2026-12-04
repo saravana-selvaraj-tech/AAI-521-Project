@@ -1,0 +1,28 @@
+{
+  "video": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/object_intelligence/camvid_object_demo.mp4",
+  "detections_csv": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/object_intelligence/frame_detections.csv",
+  "frames_processed": 12,
+  "fps": 1.0,
+  "detections_processed": 65,
+  "unique_tracks": 17,
+  "speed_unit": "px/s",
+  "world_transform_applied": false,
+  "outputs": {
+    "tracks": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/tracks.csv",
+    "counts": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/object_counts.csv",
+    "annotated_video": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/annotated_tracking.mp4",
+    "trajectory_visualization": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/trajectory_visualization.jpg",
+    "tracking_summary": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/tracking_summary.json",
+    "proximity_events": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/proximity_events.csv",
+    "direction_change_events": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/direction_change_events.csv",
+    "region_occupancy": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/region_occupancy.csv",
+    "region_transitions": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/region_transitions.csv",
+    "integrated_frame_records": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/integrated_frame_records.jsonl",
+    "summary": "/Users/piyushpravin/Library/CloudStorage/OneDrive-Personal/USD MS AAI/AAI-521-IN2_Project/AAI-521-Project/datasets/camvid/outputs/traffic_movement/summary.json"
+  },
+  "proximity_events": 0,
+  "abrupt_direction_changes": 17,
+  "region_transitions": 0,
+  "configured_regions": [],
+  "safety_interpretation": "Image-space proximity and direction changes are screening signals, not validated risk alerts."
+}

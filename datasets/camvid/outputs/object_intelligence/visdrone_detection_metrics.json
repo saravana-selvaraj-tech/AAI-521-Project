@@ -1,0 +1,49 @@
+{
+  "status": "evaluated",
+  "dataset": "VisDrone DET validation",
+  "images_evaluated": 548,
+  "inference_seconds": 11.615591950947419,
+  "images_per_second": 47.17796581648193,
+  "map50": 0.08857015822591506,
+  "count_mae_per_image_class": 9.161192214111923,
+  "ignored_or_unsupported_annotation_rows": 2987,
+  "per_class": {
+    "bicycle": {
+      "ap50": 0.0010360010360010359,
+      "ground_truth_instances": 1287,
+      "precision": 0.3333333333333333,
+      "recall": 0.001554001554001554
+    },
+    "bus": {
+      "ap50": 0.12472203171470371,
+      "ground_truth_instances": 251,
+      "precision": 0.41414141414141414,
+      "recall": 0.16334661354581673
+    },
+    "car": {
+      "ap50": 0.289967769243614,
+      "ground_truth_instances": 16039,
+      "precision": 0.8668439716312056,
+      "recall": 0.304819502462747
+    },
+    "motorcycle": {
+      "ap50": 0.009700476641211807,
+      "ground_truth_instances": 4886,
+      "precision": 0.7195121951219512,
+      "recall": 0.012075317232910356
+    },
+    "pedestrian": {
+      "ap50": 0.060774064623265255,
+      "ground_truth_instances": 13969,
+      "precision": 0.817946505608283,
+      "recall": 0.06786455723387501
+    },
+    "truck": {
+      "ap50": 0.045220606096694545,
+      "ground_truth_instances": 750,
+      "precision": 0.23052959501557632,
+      "recall": 0.09866666666666667
+    }
+  },
+  "evaluation_note": "Class-mapped AP@0.5 diagnostic, not the official VisDrone evaluator. Categories outside the shared project vocabulary are excluded; predictions overlapping ignored or unsupported boxes at IoU >= 0.5 are not scored."
+}

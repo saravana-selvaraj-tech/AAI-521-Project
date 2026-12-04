@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Smart Road Intelligence frame record",
+  "description": "Shared per-frame contract between scene, object, tracking, and safety stages. Bounding boxes use pixel-space [x1, y1, x2, y2].",
+  "type": "object",
+  "required": [
+    "sequence_id",
+    "frame_id",
+    "scene",
+    "objects",
+    "safety_indicators"
+  ],
+  "properties": {
+    "sequence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_frame_id": {
+      "type": "string"
+    },
+    "image_size": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "category",
+        "confidence"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "predicted_labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "class",
+              "confidence"
+            ],
+            "properties": {
+              "class": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object_id",
+          "class",
+          "confidence",
+          "bbox",
+          "tracking_id"
+        ],
+        "properties": {
+          "object_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "tracking_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "features": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "segmentation_context": {
+      "type": "object"
+    },
+    "safety_indicators": {
+      "type": "object",
+      "required": [
+        "proximity_alert",
+        "potential_risk",
+        "events"
+      ],
+      "properties": {
+        "proximity_alert": {
+          "type": "boolean"
+        },
+        "potential_risk": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "interpretation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

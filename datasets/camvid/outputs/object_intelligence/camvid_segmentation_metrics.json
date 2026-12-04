@@ -1,0 +1,224 @@
+{
+  "pixel_accuracy": 0.7453699803174307,
+  "mean_class_accuracy": 0.3196549157239152,
+  "mean_iou": 0.21303749891302196,
+  "valid_pixels": 8925664,
+  "per_class": [
+    {
+      "class": "Road",
+      "iou": 0.7477378125440435,
+      "pixel_accuracy": 0.8651676049337799,
+      "ground_truth_pixels": 1539185,
+      "predicted_pixels": 1573377
+    },
+    {
+      "class": "Sky",
+      "iou": 0.7947010348302479,
+      "pixel_accuracy": 0.8065226013572443,
+      "ground_truth_pixels": 1926256,
+      "predicted_pixels": 1582223
+    },
+    {
+      "class": "Column_Pole",
+      "iou": 0.026868782437592983,
+      "pixel_accuracy": 0.05073533219408627,
+      "ground_truth_pixels": 77244,
+      "predicted_pixels": 72532
+    },
+    {
+      "class": "LaneMkgsDriv",
+      "iou": 0.2836316766114426,
+      "pixel_accuracy": 0.31413522360875235,
+      "ground_truth_pixels": 81258,
+      "predicted_pixels": 34265
+    },
+    {
+      "class": "Building",
+      "iou": 0.6640621552415185,
+      "pixel_accuracy": 0.9246901250934421,
+      "ground_truth_pixels": 1871481,
+      "predicted_pixels": 2465050
+    },
+    {
+      "class": "Sidewalk",
+      "iou": 0.6130487363055115,
+      "pixel_accuracy": 0.8621734762223711,
+      "ground_truth_pixels": 418040,
+      "predicted_pixels": 530302
+    },
+    {
+      "class": "Car",
+      "iou": 0.45529727994981317,
+      "pixel_accuracy": 0.5521634458746683,
+      "ground_truth_pixels": 567821,
+      "predicted_pixels": 434336
+    },
+    {
+      "class": "Pedestrian",
+      "iou": 0.1573132749603338,
+      "pixel_accuracy": 0.25585396157889706,
+      "ground_truth_pixels": 83704,
+      "predicted_pixels": 73848
+    },
+    {
+      "class": "Tree",
+      "iou": 0.6469346572986614,
+      "pixel_accuracy": 0.7948682044090916,
+      "ground_truth_pixels": 1506841,
+      "predicted_pixels": 1542307
+    },
+    {
+      "class": "Misc_Text",
+      "iou": 0.04786202295499191,
+      "pixel_accuracy": 0.0845371623096059,
+      "ground_truth_pixels": 45826,
+      "predicted_pixels": 38989
+    },
+    {
+      "class": "TrafficLight",
+      "iou": 0.3127165404850507,
+      "pixel_accuracy": 0.49485582780560444,
+      "ground_truth_pixels": 29548,
+      "predicted_pixels": 31832
+    },
+    {
+      "class": "Wall",
+      "iou": 0.25694459626677396,
+      "pixel_accuracy": 0.2844584716964692,
+      "ground_truth_pixels": 206582,
+      "predicted_pixels": 80885
+    },
+    {
+      "class": "OtherMoving",
+      "iou": 0.02884977662952796,
+      "pixel_accuracy": 0.03595143872828493,
+      "ground_truth_pixels": 14909,
+      "predicted_pixels": 4206
+    },
+    {
+      "class": "SignSymbol",
+      "iou": 0.0,
+      "pixel_accuracy": 0.0,
+      "ground_truth_pixels": 2610,
+      "predicted_pixels": 0
+    },
+    {
+      "class": "Bicyclist",
+      "iou": 0.162815665406339,
+      "pixel_accuracy": 0.2145097476476497,
+      "ground_truth_pixels": 48781,
+      "predicted_pixels": 25952
+    },
+    {
+      "class": "Fence",
+      "iou": 0.05379455749971578,
+      "pixel_accuracy": 0.2731088762571054,
+      "ground_truth_pixels": 57175,
+      "predicted_pixels": 248711
+    },
+    {
+      "class": "SUVPickupTruck",
+      "iou": 0.005905753290223087,
+      "pixel_accuracy": 0.007049520967269583,
+      "ground_truth_pixels": 143414,
+      "predicted_pixels": 28786
+    },
+    {
+      "class": "VegetationMisc",
+      "iou": 0.030023648764437742,
+      "pixel_accuracy": 0.15687679083094555,
+      "ground_truth_pixels": 27920,
+      "predicted_pixels": 122345
+    },
+    {
+      "class": "CartLuggagePram",
+      "iou": 0.0,
+      "pixel_accuracy": 0.0,
+      "ground_truth_pixels": 3888,
+      "predicted_pixels": 112
+    },
+    {
+      "class": "ParkingBlock",
+      "iou": 0.018424782344604172,
+      "pixel_accuracy": 0.03528773072747014,
+      "ground_truth_pixels": 25788,
+      "predicted_pixels": 24512
+    },
+    {
+      "class": "Truck_Bus",
+      "iou": 0.019004719004719006,
+      "pixel_accuracy": 0.019462603683396598,
+      "ground_truth_pixels": 227616,
+      "predicted_pixels": 9914
+    },
+    {
+      "class": "Child",
+      "iou": 0.0,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 390
+    },
+    {
+      "class": "Archway",
+      "iou": 0.0,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 53
+    },
+    {
+      "class": "RoadShoulder",
+      "iou": 0.0,
+      "pixel_accuracy": 0.0,
+      "ground_truth_pixels": 19777,
+      "predicted_pixels": 736
+    },
+    {
+      "class": "Animal",
+      "iou": null,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "class": "TrafficCone",
+      "iou": null,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "class": "MotorcycleScooter",
+      "iou": null,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "class": "LaneMkgsNonDriv",
+      "iou": null,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "class": "Bridge",
+      "iou": 0.0,
+      "pixel_accuracy": null,
+      "ground_truth_pixels": 0,
+      "predicted_pixels": 1
+    }
+  ],
+  "ignored_pixels": 597536,
+  "dataset": "CamVid",
+  "split": "sequence-held-out test",
+  "sequence_id": "0001TP",
+  "model": "U-Net with pretrained ResNet-18 encoder",
+  "checkpoint_epoch": 10,
+  "best_validation_mean_iou": 0.2702493438905709,
+  "ignore_index": 255,
+  "image_size": [
+    320,
+    240
+  ],
+  "metric_note": "mIoU averages classes with non-empty union; ignored source IDs are excluded."
+}

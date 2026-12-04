@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "sequences_evaluated": 7,
+    "frames_evaluated": 2846,
+    "metrics": {
+      "true_positives": 21338,
+      "false_positives": 5682,
+      "false_negatives": 87307,
+      "identity_switches": 42,
+      "id_true_positives": 15915,
+      "id_false_positives": 11105,
+      "id_false_negatives": 92730,
+      "idf1": 0.23462204695389377,
+      "mota": 0.14371577154954207,
+      "precision": 0.7897113249444856,
+      "recall": 0.19640112292328224,
+      "mean_position_error_px": 8.581915422215031
+    },
+    "inference_frames_per_second": 70.74138910546311
+  },
+  "finetuned": {
+    "sequences_evaluated": 7,
+    "frames_evaluated": 2846,
+    "metrics": {
+      "true_positives": 53239,
+      "false_positives": 43222,
+      "false_negatives": 55406,
+      "identity_switches": 790,
+      "id_true_positives": 39662,
+      "id_false_positives": 56799,
+      "id_false_negatives": 68983,
+      "idf1": 0.3867463652940431,
+      "mota": 0.08492797643701966,
+      "precision": 0.5519225386425602,
+      "recall": 0.49002715265313634,
+      "mean_position_error_px": 7.093055045404641
+    },
+    "inference_frames_per_second": 73.8538770549068
+  }
+}
