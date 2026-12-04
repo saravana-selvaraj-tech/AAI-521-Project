@@ -1,0 +1,53 @@
+{
+  "status": "evaluated",
+  "dataset": "VisDrone DET validation",
+  "images_evaluated": 548,
+  "max_detections_per_image": 1000,
+  "inference_seconds": 5.921298585832119,
+  "images_per_second": 92.54726679569895,
+  "map50": 0.24862703386157783,
+  "count_mae_per_image_class": 5.18765206812652,
+  "ignored_or_unsupported_annotation_rows": 2987,
+  "per_class": {
+    "bicycle": {
+      "ap50": 0.014506490049138265,
+      "ground_truth_instances": 1287,
+      "precision": 0.44285714285714284,
+      "recall": 0.024087024087024088
+    },
+    "bus": {
+      "ap50": 0.2696457761439903,
+      "ground_truth_instances": 251,
+      "precision": 0.6198347107438017,
+      "recall": 0.29880478087649404
+    },
+    "car": {
+      "ap50": 0.6670830090377804,
+      "ground_truth_instances": 16039,
+      "precision": 0.7843303634563711,
+      "recall": 0.6915643119895255
+    },
+    "motorcycle": {
+      "ap50": 0.14673951155671738,
+      "ground_truth_instances": 4886,
+      "precision": 0.6615384615384615,
+      "recall": 0.18481375358166188
+    },
+    "pedestrian": {
+      "ap50": 0.24340109435644727,
+      "ground_truth_instances": 13969,
+      "precision": 0.6765157984628523,
+      "recall": 0.28355644641706634
+    },
+    "truck": {
+      "ap50": 0.15038632202539348,
+      "ground_truth_instances": 750,
+      "precision": 0.611353711790393,
+      "recall": 0.18666666666666668
+    }
+  },
+  "evaluation_note": "Class-mapped AP@0.5 diagnostic, not the official VisDrone evaluator. Categories outside the shared project vocabulary are excluded; predictions overlapping ignored or unsupported boxes at IoU >= 0.5 are not scored.",
+  "checkpoint": "/Users/piyushpravin/Library/Caches/visdrone/runs/yolo11n-visdrone-521-maxdet1000-b16-e12/weights/best.pt",
+  "training_split": "VisDrone DET train (90% train / 10% internal validation)",
+  "validation_note": "All 548 public VisDrone DET validation images were held out until final evaluation; class-mapped AP@0.5 is a project diagnostic, not the official challenge protocol."
+}

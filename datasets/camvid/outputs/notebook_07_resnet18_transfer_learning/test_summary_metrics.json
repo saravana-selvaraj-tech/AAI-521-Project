@@ -1,14 +1,14 @@
 {
   "threshold": 0.5,
-  "micro_precision": 0.8067680235409515,
-  "micro_recall": 0.8492514197212184,
-  "micro_f1": 0.8274647887323944,
-  "macro_precision": 0.5240179660413015,
-  "macro_recall": 0.5576646872133264,
-  "macro_f1": 0.5153033675632831,
-  "weighted_precision": 0.8364258939240423,
-  "weighted_recall": 0.8492514197212184,
-  "weighted_f1": 0.8134079458347595,
+  "micro_precision": 0.8035800677310111,
+  "micro_recall": 0.8575116159008777,
+  "micro_f1": 0.8296703296703297,
+  "macro_precision": 0.5358632267893653,
+  "macro_recall": 0.5754950746257271,
+  "macro_f1": 0.5250832044450182,
+  "weighted_precision": 0.8474970706309862,
+  "weighted_recall": 0.8575116159008777,
+  "weighted_f1": 0.8166267095414859,
   "exact_match_accuracy": 0.0,
-  "hamming_loss": 0.19076751946607343
+  "hamming_loss": 0.1896551724137931
 }

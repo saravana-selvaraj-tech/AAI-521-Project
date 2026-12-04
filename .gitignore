@@ -1,0 +1,4 @@
+/datasets/visdrone/
+.DS_Store
+__pycache__/
+*.py[cod]
